@@ -1,0 +1,16 @@
+choice	value	where in the paper
+rank_year	1979	Figure E note: Ranked by 1979 occupational mean wage
+age_min	18	Appendix: wage and salary workers who are age 18-64
+age_max	64	Appendix: wage and salary workers who are age 18-64
+weight	earnwt_x_uhourse	Appendix: data are weighted by hours, CPS person weights multiplied by usual hours worked (the ORG weight earnwt is used as the person weight)
+drop_hours_vary	True	Appendix: valid wage and hour data; how the authors treat 'hours vary' (1994 on) is in Mishel et al. 2012 Appendix B, not read. Workers with no usual hours carry no hours weight in either setting, so this switch only matters with weight=earnwt
+drop_unincorporated_self_employed	True	Appendix: unincorporated self-employed excluded
+topcode_factor	1.4	Appendix: treatment of top-coded earnings in Mishel et al. 2012 Appendix B, not read; it only moves the 1979 ranking
+rank_by	mean_log_wage	Figure E note says mean wage; Figure A (Acemoglu and Autor) ranks by mean log wage; hours-weighted mean
+share_denominator	ranked_occupations	Data appendix, paragraph on the 1982/1983 coding break: occupations that do not exist in the ranking year are dropped from the analysis, and dropping them increases the shares of the other groups; Autor's Figure 10 program likewise keeps only ranked occupations and asserts that the percentile shares add to 100 in every year. Changed at the second check from all_occupations, whose stated reason (Autor's program) did not hold
+break_adjust	four_annual_mean	Figure F notes: average change of 1980-81, 81-82, 83-84, 84-85 (and 2000-01 ... 2004-05); footnote 19 reads as the average of the two-year changes 1980-82 and 1983-85
+adjust_level	percentile_bins	Figure F notes: the 1982-83 (2002-03) change in log share is replaced by an average of neighbouring changes; they do not say whether by percentile or by occupation
+lowess	stata	Section IV.A: locally weighted smoothing regression; Figure A (Acemoglu and Autor): bandwidth 0.8 with 100 observations; the authors' bandwidth is not printed
+bandwidth	0.8	Not printed for Figure E; 0.8 is the bandwidth of Figure A (Acemoglu and Autor) and of Autor's Figure 10 program
+n_bins	100	Figure F: unsmoothed log employment share changes at each occupational percentile (100 points); percentile construction follows Autor's published Figure 10 program (occupations split across 100 bins of 1979 employment)
+class_codes_note	Files from 1986 on carry no value labels: CPS class-of-worker codes 6 and 7 (to 1993, variable class) and 7 and 8 (from 1994, class94) are dropped, as labelled in the 1979-1985 files and the CPS codebooks; rows with no code in the variable class but a valid wage (about 0.3 percent of the 1979 sample, private or government by the recode classer) are kept	

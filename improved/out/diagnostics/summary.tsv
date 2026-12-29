@@ -1,0 +1,7 @@
+share_denominator=all_occupations	Figure E: 9 of 22 counted points match; Figure E MISSES (all 22 needed)	printed numbers passed: 4 of 15
+rank_by=mean_wage	Figure E: 5 of 22 counted points match; Figure E MISSES (all 22 needed)	printed numbers passed: 0 of 15
+break_adjust=two_year_changes_mean	Figure E: 13 of 22 counted points match; Figure E MISSES (all 22 needed)	printed numbers passed: 3 of 15
+adjust_level=occupations	Figure E: 12 of 22 counted points match; Figure E MISSES (all 22 needed)	printed numbers passed: 0 of 15
+weight=earnwt	Figure E: 5 of 22 counted points match; Figure E MISSES (all 22 needed)	printed numbers passed: 1 of 15
+lowess=statsmodels	Figure E: 10 of 22 counted points match; Figure E MISSES (all 22 needed)	printed numbers passed: 3 of 15
+drop_hours_vary=False	Figure E: 17 of 22 counted points match; Figure E MISSES (all 22 needed)	printed numbers passed: 4 of 15

@@ -1,0 +1,90 @@
+FROZEN NOTE, study 1924, "Don't Blame the Robots" (Mishel, Shierholz and Schmitt, EPI-CEPR working paper, 19 November 2013)
+Clock (from the command date, as printed): Mon Dec 28 20:33:55 PST 2026
+No output of our code exists at this time (out/ is empty; no NBER file has finished downloading).
+
+1. MAIN OUTPUT
+Figure E (PDF page 68; EPI chart 2132): "Replication of key job polarization figure using CPS-ORG data adjusted for occupation
+coding breaks in 1982/1983 and 2002/2003, 1979-89, 1989-2000, 2000-07". Y: change in log employment shares. X: occupational
+wage percentile, ranked by 1979 occupational mean wage. Three lowess curves. No value is printed on the figure.
+Route: public raw data (route 2). Level on a match: 7 (raw public CPS files, the authors' stated method, a cited public crosswalk).
+On a miss: 5. The study is about computerization and job polarization (an older study, about its own technology).
+
+2. HOW THE FIGURE IS READ (done before any result; script code/digitize_figE.py, output log/figE_read.tsv)
+Image: https://files.epi.org/charts/img/2132.png (the chart image the EPI page offers; 1216 x 1076 px).
+Calibration from the image: y tick marks at rows 242 (0.30) ... 807 (-0.20), 0.05 per 56.5 px, linear fit over 11 ticks;
+x label centres at columns 179.0 (0) and 1122.5 (100). Curves found by colour (1979-89 red, 1989-2000 black, 2000-07 blue),
+value = centre of the colour run in a 3-px column window at the percentile; label text boxes masked.
+Reading error: 0.003 (about 3 px: line centre, calibration and anti-aliasing).
+Values read (log/figE_read.tsv):
+ 1979-89:   p10 -0.0436, p25 -0.0643, p40 -0.0741, p45 -0.0732, p60 -0.0365, p80 0.0705, p90 0.1537, p99 0.2222
+ 1989-2000: p10 -0.0798, p20 -0.1148, p25 -0.1170, p30 -0.1148, p40 -0.1006, p45 -0.0869, p80 0.0484, p90 0.1108, p99 0.2063
+ 2000-07:   p15 -0.0559, p20 -0.0683, p25 -0.0710, p30 -0.0692, p40 -0.0559
+ Not counted (|value| below 0.03, the band would pass zero): 2000-07 p2 0.0237 and p50 -0.0298.
+ Counted points: 22.
+
+3. MATCH RULE (frozen in these words)
+Each counted point: our smoothed value lies within 4 percent of the value read plus the reading error 0.003
+(|ours - read| <= 0.04*|read| + 0.003), with the same sign. Figure E matches when all 22 counted points match.
+For printed numbers: within 4 percent in levels and the same direction; AND, when the number has one or two digits or the band
+would also pass a wrong variant or "no effect", it must round to the printed digits. Both conditions hold together.
+A number that rounds to the printed one but lies outside the 4 percent band is a miss.
+Side numbers (same chain: Figure F lines are "the exact lines from Figure E"; section IV.A and footnotes 24, 25):
+ lowess R-squared adjusted: 1979-89 0.213, 1989-2000 0.174, 2000-07 0.039 (two digits: must round to 0.039)
+ lowess R-squared unadjusted: 1979-89 0.043, 2000-07 0.043 (two digits each)
+ quadratic fit R-squared: 0.232, 0.1830, 0.0306; t linear -2.58, -1.35, 0.10 (two digits); t quadratic 3.68, 2.42, 0.33 (two digits);
+ F 2000-07 1.53.
+A side number that misses while Figure E matches keeps the level and is reported as a miss.
+
+4. INPUTS (addresses; sha256 and dates in inputs/SOURCES.tsv)
+ - NBER CPS Merged Outgoing Rotation Group annual extracts, https://data.nber.org/morg/annual/morgYY.dta, YY = 79 80 82 83 85 89
+   00 02 03 05 07 (current NBER release, downloaded 28 December 2026; no sign-in). 1981 and 1984 (2001 and 2004) are not needed:
+   the four annual changes of the adjustment telescope to (1982-1980) + (1985-1983).
+ - The occupation crosswalk the authors cite (Autor's May/ORG prep programs, which use Dorn's occ1990dd codes): David Autor's MIT
+   data archive, entry of Acemoglu and Autor (2011), "Additional May/ORG Prep Files",
+   https://www.dropbox.com/s/6clkhphmyw4a0w4/morg-prep.zip (Autor's current host). The paper cites morg-wage-prep.zip at an old
+   address (404). Whether the two zips hold the same programs is not known.
+ - Autor's Figure 10 programs (same archive, fig-10.zip), read for the percentile construction and bandwidth only; not run.
+ - Dorn's crosswalk zips (ddorn.net/data.htm), saved for reference; the CPS crosswalk tables inside morg-prep.zip are used.
+
+5. CHOICES THE PAPER LEAVES OPEN (default; switch in code/settings.json)
+ a. Sample: age 18-64; drop unincorporated self-employed and unpaid workers (by the file's class labels); valid wage (> 0) and
+    valid usual hours (> 0). Default drop "hours vary" (no hours for the weight). Why: the appendix sentence; Mishel et al. 2012
+    Appendix B (hourly wages, top codes, hours vary) is not readable (no archive copies).
+ b. Hourly wage: hourly-paid workers' reported rate (earnhre/100); others weekly earnings / usual hours. Weekly earnings at the
+    year's top code times 1.4. No trimming. These only move the 1979 ranking.
+ c. Weight: earnwt x uhourse ("CPS person weights multiplied by usual hours worked"; the ORG earnings weight as person weight).
+    Switch: earnwt.
+ d. Occupation codes: CPS codes to occ1990dd by the cited programs (crosswalk tables by coding period, Dorn's adjust lines, the
+    management adjustment, 2003 on: codes /10 and the 1 percent to 5 percent recode); unknown (999) and military dropped.
+ e. Ranking: occupations with 1979 employment, by hours-weighted mean log hourly wage in 1979 (Figure A's rule; the Figure E note
+    says "mean wage"; switch mean_wage).
+ f. Percentiles: Autor's Figure 10 program: occupations sorted by 1979 mean wage, laid along 1979 employment, split across 100
+    bins. Bin share in year t = sum over ranked occupations of (fraction of the occupation in the bin) x (its share in year t).
+    Share denominator: all employment in the year (Autor's program); switch ranked_occupations.
+ g. Y: change in log bin share.
+ h. Coding-break adjustment: the 1982-83 change is replaced by the mean of the four annual changes 1980-81, 81-82, 83-84, 84-85
+    (Figure Fa note) = ((L82-L80)+(L85-L83))/4; same for 2002-03 (Figure Fc note). Made on log bin shares. Switches: footnote 19
+    reading (two-year changes averaged, /2); none; adjustment by occupation.
+    1979-89 = (L82-L79) + adj + (L89-L83); 1989-2000 = L00-L89 (no adjustment, as the paper says); 2000-07 likewise.
+ i. Smoothing: Stata's lowess method (symmetric window, tricube, no robustness passes), bandwidth 0.8, x = 1..100, unweighted.
+    Bandwidth 0.8 is Acemoglu and Autor's (Figure A note) and Autor's program's; the authors' is not printed. Switch: statsmodels.
+ j. Lowess R-squared: footnote 24 formula, over the 100 points. Quadratic fit: OLS on percentile and its square, 100 points.
+
+6. TESTS THAT MUST FAIL (planted errors, test/)
+ - percentile weights from occupations sorted by code instead of wage: the bin mean-wage order test fails.
+ - 1979 codes sent through the 1983-1991 crosswalk (wrong merge key): the unmatched-rows test fails.
+ - bin shares not divided by the year's total (wrong aggregation): the 1979 shares-sum-to-one test fails.
+ - break adjustment taken over the wrong years: the made-up jump test fails.
+ - lowess with the wrong window: the straight-line test and a hand-computed point fail.
+
+7. WHAT I HAD SEEN BEFORE FREEZING
+The Figure E image (read as above), the Figure F notes, the printed R-squares and t statistics, Figure A's note, Autor's Figure 10
+programs (no output of them was read for values). No output of our code.
+
+ADDED AT THE SECOND CHECK (clock from date: Mon Dec 28 21:23:52 PST 2026). The text above is unchanged.
+Choice f, share denominator: the default "all employment in the year (Autor's program)" rested on a wrong reading. Autor's
+Figure 10 program keeps only occupations ranked in the base year (assert _merge!=1 on the micro data) and asserts that the
+percentile shares add to 100 in every year; the paper's data appendix says occupations missing in the ranking year are dropped
+and that dropping them raises the other groups' shares. The default is now "ranked_occupations". Result before: 9 of 22 points;
+after: 17 of 22. Figure E still misses; the level stays 5. Side numbers do not move (the change shifts each period's curve by one
+constant). A stop was added when more than 1 percent of a year's rows get no occ1990dd code.

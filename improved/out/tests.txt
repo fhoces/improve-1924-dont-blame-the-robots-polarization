@@ -1,0 +1,6 @@
+PASS	lowess window (planted: nearest-points window)	good version passes: True	planted error caught: True
+PASS	percentile bins (planted: occupations sorted by code)	good version passes: True	planted error caught: True
+PASS	bin shares add to one (planted: no division by the year's total)	good version passes: True	planted error caught: True
+PASS	coding-break adjustment (planted: wrong years)	good version passes: True	planted error caught: True
+INFO	unmatched share 1979: correct 0.0000, planted 0.6514; distance 1979-1980 occupation shares: correct 0.0265, planted 0.7188
+PASS	crosswalk merge key (planted: 1983-1991 table on 1979 codes): adjacent years differ by under 0.05	good version passes: True	planted error caught: True

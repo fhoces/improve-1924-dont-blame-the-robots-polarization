@@ -1,0 +1,38 @@
+kind	series	key	target	digits_rule	source
+point	1979-89	10	-0.0436	no	Figure E, read (log/figE_read.tsv)
+point	1979-89	25	-0.0643	no	Figure E, read
+point	1979-89	40	-0.0741	no	Figure E, read
+point	1979-89	45	-0.0732	no	Figure E, read
+point	1979-89	60	-0.0365	no	Figure E, read
+point	1979-89	80	0.0705	no	Figure E, read
+point	1979-89	90	0.1537	no	Figure E, read
+point	1979-89	99	0.2222	no	Figure E, read
+point	1989-2000	10	-0.0798	no	Figure E, read
+point	1989-2000	20	-0.1148	no	Figure E, read
+point	1989-2000	25	-0.1170	no	Figure E, read
+point	1989-2000	30	-0.1148	no	Figure E, read
+point	1989-2000	40	-0.1006	no	Figure E, read
+point	1989-2000	45	-0.0869	no	Figure E, read
+point	1989-2000	80	0.0484	no	Figure E, read
+point	1989-2000	90	0.1108	no	Figure E, read
+point	1989-2000	99	0.2063	no	Figure E, read
+point	2000-07	15	-0.0559	no	Figure E, read
+point	2000-07	20	-0.0683	no	Figure E, read
+point	2000-07	25	-0.0710	no	Figure E, read
+point	2000-07	30	-0.0692	no	Figure E, read
+point	2000-07	40	-0.0559	no	Figure E, read
+printed	1979-89	lowess_r2	0.213	no	section IV.A
+printed	1989-2000	lowess_r2	0.174	no	section IV.A
+printed	2000-07	lowess_r2	0.039	yes	section IV.A
+printed	1979-89 unadjusted	lowess_r2	0.043	yes	section IV.A
+printed	2000-07 unadjusted	lowess_r2	0.043	yes	section IV.A
+printed	1979-89	quad_r2	0.232	no	footnote 25
+printed	1989-2000	quad_r2	0.1830	no	footnote 25
+printed	2000-07	quad_r2	0.0306	no	footnote 25
+printed	1979-89	t_linear	-2.58	no	footnote 25
+printed	1979-89	t_quadratic	3.68	no	footnote 25
+printed	1989-2000	t_linear	-1.35	no	footnote 25
+printed	1989-2000	t_quadratic	2.42	no	footnote 25
+printed	2000-07	t_linear	0.10	yes	footnote 25
+printed	2000-07	t_quadratic	0.33	yes	footnote 25
+printed	2000-07	F_joint	1.53	no	footnote 25

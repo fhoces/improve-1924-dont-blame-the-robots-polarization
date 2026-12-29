@@ -1,0 +1,46 @@
+Figure E: 17 of 22 counted points match; Figure E MISSES (all 22 needed)
+passed	point	1979-89	10	ours -0.0424	target -0.0436	Figure E, read (log/figE_read.tsv)
+passed	point	1979-89	25	ours -0.0623	target -0.0643	Figure E, read
+passed	point	1979-89	40	ours -0.0718	target -0.0741	Figure E, read
+passed	point	1979-89	45	ours -0.0715	target -0.0732	Figure E, read
+passed	point	1979-89	60	ours -0.0358	target -0.0365	Figure E, read
+passed	point	1979-89	80	ours 0.0704	target 0.0705	Figure E, read
+passed	point	1979-89	90	ours 0.1533	target 0.1537	Figure E, read
+passed	point	1979-89	99	ours 0.2221	target 0.2222	Figure E, read
+failed	point	1989-2000	10	ours -0.1053	target -0.0798	Figure E, read
+passed	point	1989-2000	20	ours -0.1154	target -0.1148	Figure E, read
+passed	point	1989-2000	25	ours -0.1129	target -0.1170	Figure E, read
+passed	point	1989-2000	30	ours -0.1075	target -0.1148	Figure E, read
+failed	point	1989-2000	40	ours -0.0920	target -0.1006	Figure E, read
+failed	point	1989-2000	45	ours -0.0801	target -0.0869	Figure E, read
+passed	point	1989-2000	80	ours 0.0530	target 0.0484	Figure E, read
+passed	point	1989-2000	90	ours 0.1181	target 0.1108	Figure E, read
+passed	point	1989-2000	99	ours 0.2154	target 0.2063	Figure E, read
+failed	point	2000-07	15	ours -0.0467	target -0.0559	Figure E, read
+failed	point	2000-07	20	ours -0.0618	target -0.0683	Figure E, read
+passed	point	2000-07	25	ours -0.0670	target -0.0710	Figure E, read
+passed	point	2000-07	30	ours -0.0664	target -0.0692	Figure E, read
+passed	point	2000-07	40	ours -0.0563	target -0.0559	Figure E, read
+passed	printed	1979-89	lowess_r2	ours 0.2102	target 0.213	section IV.A
+failed	printed	1989-2000	lowess_r2	ours 0.2096	target 0.174	section IV.A
+failed	printed	2000-07	lowess_r2	ours 0.0405	target 0.039	section IV.A
+failed	printed	1979-89 unadjusted	lowess_r2	ours 0.0449	target 0.043	section IV.A
+failed	printed	2000-07 unadjusted	lowess_r2	ours 0.0518	target 0.043	section IV.A
+passed	printed	1979-89	quad_r2	ours 0.2276	target 0.232	footnote 25
+failed	printed	1989-2000	quad_r2	ours 0.2092	target 0.1830	footnote 25
+failed	printed	2000-07	quad_r2	ours 0.0254	target 0.0306	footnote 25
+passed	printed	1979-89	t_linear	ours -2.5397	target -2.58	footnote 25
+passed	printed	1979-89	t_quadratic	ours 3.6255	target 3.68	footnote 25
+failed	printed	1989-2000	t_linear	ours -0.9347	target -1.35	footnote 25
+failed	printed	1989-2000	t_quadratic	ours 2.1384	target 2.42	footnote 25
+failed	printed	2000-07	t_linear	ours -0.2486	target 0.10	footnote 25
+failed	printed	2000-07	t_quadratic	ours 0.6294	target 0.33	footnote 25
+failed	printed	2000-07	F_joint	ours 1.2619	target 1.53	footnote 25
+
+Step tests (test/run_tests.py):
+PASS	lowess window (planted: nearest-points window)	good version passes: True	planted error caught: True
+PASS	percentile bins (planted: occupations sorted by code)	good version passes: True	planted error caught: True
+PASS	bin shares add to one (planted: no division by the year's total)	good version passes: True	planted error caught: True
+PASS	coding-break adjustment (planted: wrong years)	good version passes: True	planted error caught: True
+INFO	unmatched share 1979: correct 0.0000, planted 0.6514; distance 1979-1980 occupation shares: correct 0.0265, planted 0.7188
+PASS	crosswalk merge key (planted: 1983-1991 table on 1979 codes): adjacent years differ by under 0.05	good version passes: True	planted error caught: True

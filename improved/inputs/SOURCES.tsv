@@ -1,0 +1,20 @@
+file	public address	date	sha256
+nber/morg79.dta	https://data.nber.org/morg/annual/morg79.dta	2026-12-28	65e7e4f08f9fcf72d40f433b39c18216f2ab79943dc8cfa892a0e31e13bcd3be
+nber/morg80.dta	https://data.nber.org/morg/annual/morg80.dta	2026-12-28	377b45ba22e2d82c4f2d5e9f6b2546fcdaa3c62f11f4b21757e3748f28aa55be
+nber/morg82.dta	https://data.nber.org/morg/annual/morg82.dta	2026-12-28	5b7a28044f88fe24ccce03ffedc1c44e7a0f9b841ad17798dbc233dc0dc9d4f0
+nber/morg83.dta	https://data.nber.org/morg/annual/morg83.dta	2026-12-28	934b26e4b1d869f5e2d275e40a1b97df95186e0a143d23386cb4db85f2d98609
+nber/morg85.dta	https://data.nber.org/morg/annual/morg85.dta	2026-12-28	aa7f5a221b0c5f618eaf7473aa814bbc023b0f5be4ae444bd204d1e1de5f8dcb
+nber/morg89.dta	https://data.nber.org/morg/annual/morg89.dta	2026-12-28	f1a40ae865e47eaec6f75db261320816030bde94f8af4128786e5324f91392a8
+nber/morg00.dta	https://data.nber.org/morg/annual/morg00.dta	2026-12-28	e4d8bea56493ff516110f5074704959748df41871ce47d5a00468ad897f5444c
+nber/morg02.dta	https://data.nber.org/morg/annual/morg02.dta	2026-12-28	40c0e0a71be7c0be8255c06f6acd7dc28075619d20bd7371edca70004ea36887
+nber/morg03.dta	https://data.nber.org/morg/annual/morg03.dta	2026-12-28	e88fbdda3600a165b1107e265e88a3fb365b2c30c34f1dd3e9dc28caa1d4c3c4
+nber/morg05.dta	https://data.nber.org/morg/annual/morg05.dta	2026-12-28	00a9e82c0659dda21d9428ce16b3aea079c8994c71af42d7416a3d7573ca3b8d
+nber/morg07.dta	https://data.nber.org/morg/annual/morg07.dta	2026-12-28	f3593d97b5540f584e1a45e07ec21543103991730f3e8b9f57f18da27a3ab12f
+autor/morg-prep.zip	https://www.dropbox.com/s/6clkhphmyw4a0w4/morg-prep.zip (David Autor, MIT data archive, Acemoglu and Autor 2011, Additional May/ORG Prep Files)	2026-12-28	f3b287e1a4342d70cefedf07c865f7e6c68269902ad15fda1eafd94a1fb34e60
+autor/fig-10-handbook-fig1.zip	https://www.dropbox.com/s/g45cbi3s6oi788p/fig-10.zip (same archive, Figure 1 of the chapter = Figure 10 of the handbook version; read only)	2026-12-28	e7c6e7d4bf1b93de5538d83a955205debcc8c35fce20bed9c3caec7143faacd1
+autor/morg-cleaners.zip	https://www.dropbox.com/s/7ao50r1dh4c4y0v/morg-cleaners.zip (same archive; read only, not used)	2026-12-28	a41f49d04775637bc4cb27e163edc4649ebe4f6f732aeecd5b185f69cbd3378e
+dorn/occ1970_occ1990dd.zip	https://www.ddorn.net/data/occ1970_occ1990dd.zip (reference only, not used)	2026-12-28	9e54bda78a24af90f2833f98fec30962e9ed85bdbade921b94a27dcacc55f110
+dorn/occ1980_occ1990dd.zip	https://www.ddorn.net/data/occ1980_occ1990dd.zip (reference only, not used)	2026-12-28	3f32d6544e0203bf775ac41f5bb9a769ba1938044293516d5ef56f71866afa88
+dorn/occ1990_occ1990dd.zip	https://www.ddorn.net/data/occ1990_occ1990dd.zip (reference only, not used)	2026-12-28	0f3e32ed48efa5fb6cde7a221a1789281291d1dafc974c08df4ae932973c7fca
+dorn/occ2000_occ1990dd.zip	https://www.ddorn.net/data/occ2000_occ1990dd.zip (reference only, not used)	2026-12-28	3ae640a70083a3b24037e5328ab635c93863ab1fbb475fd8c92c0cbc97946b53
+figs/figE_2132.png	https://files.epi.org/charts/img/2132.png (the chart image of Figure E, read for the comparison)	2026-12-28	9bd65e8f95e7d9a69871f3b368d354c7f9abc7667a4a5172e1c2ab10726cd837
