@@ -5,14 +5,14 @@
 | Study | Don't Blame the Robots: Assessing the Job Polarization Explanation of Growing Wage Inequality |
 | Authors | Lawrence Mishel, Heidi Shierholz and John Schmitt, 2013 |
 | Version used | EPI-CEPR working paper, 19 November 2013, https://www.epi.org/publication/technology-inequality-dont-blame-the-robots/ |
-| Census score before | 3 of 7: method described in detail with no materials |
-| Census score after | 5 of 7: the chain runs from public raw data and the main output misses; marks "our code, written from the paper; public CPS files; main output misses" |
+| Census score before | 2 of 6: method described in detail with no materials |
+| Census score after | 4 of 6: the chain runs from public raw data and the main output misses; marks "our code, written from the paper; public CPS files; main output misses" |
 | Date | 28 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 11.56 dollars at API list prices: 7.36 for the searches, the code and its checks and 4.20 for the second check and this repository |
 
 ## 1. Summary
-The authors published no code and no data for Figure E, the job polarization plot that the paper's summary leans on. This improvement adds code that builds Figure E from the public CPS outgoing rotation group files, with the occupation crosswalk programs the paper cites, and compares it with the published chart under a rule fixed before any result. The three curves have the shape of the published ones, and the 1979-89 fit statistics match the printed ones, but only 17 of 22 points read off the chart fall within the band, so Figure E misses and the score is 5.
+The authors published no code and no data for Figure E, the job polarization plot that the paper's summary leans on. This improvement adds code that builds Figure E from the public CPS outgoing rotation group files, with the occupation crosswalk programs the paper cites, and compares it with the published chart under a rule fixed before any result. The three curves have the shape of the published ones, and the 1979-89 fit statistics match the printed ones, but only 17 of 22 points read off the chart fall within the band, so Figure E misses and the score is 4.
 
 ## 2. What the authors published
 The authors published the paper as a web page and a PDF, with chart images. They published no code and no data. The chart page offers images only. The appendix on wage data that the paper points to (Appendix B of Mishel et al. 2012) is no longer at its address. The co-publisher's page answers "page not found". The paper names two zip files of David Autor's programs at an old MIT address; both answer "not found".
